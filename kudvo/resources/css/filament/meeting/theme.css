@@ -1,0 +1,86 @@
+@import '../base/theme.css';
+@import '../base/sweetalert2.css';
+@import '../../../../vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css';
+
+@config 'tailwind.config.js';
+
+.fi-layout {
+    .fi-topbar {
+        @apply relative mx-auto w-full max-w-7xl md:px-6 lg:px-8;
+
+        & > nav {
+            @apply h-auto py-4 lg:rounded-b-xl;
+
+            & > :first-child {
+                @apply flex;
+            }
+        }
+    }
+
+    .fi-user-menu {
+        .fi-avatar {
+            @apply size-10;
+        }
+    }
+
+    .fi-logo {
+        @apply flex h-auto items-center justify-center gap-x-4;
+
+        & img {
+            @apply h-10 w-auto rounded-lg;
+        }
+
+        & div {
+            @apply text-center lg:text-4xl print:text-lg;
+        }
+    }
+}
+
+.fi-simple-layout {
+    .fi-logo {
+        @apply flex h-auto flex-col items-center justify-center gap-4;
+
+        & img {
+            @apply h-20 w-auto rounded-lg md:h-24;
+        }
+
+        & div {
+            @apply lg:text-3xl print:text-2xl;
+        }
+    }
+
+    .fi-simple-main {
+        form {
+            @apply mx-auto w-full max-w-screen-sm;
+        }
+    }
+}
+
+.fi-main {
+    @apply px-0 md:px-6 lg:px-8;
+
+    .fi-header {
+        @apply px-4 md:px-0;
+
+        > div:has(> .fi-header-heading) {
+            @apply flex-grow;
+
+            .fi-header-heading {
+                @apply text-center;
+            }
+
+            .fi-header-subheading {
+                @apply max-w-full text-center;
+            }
+        }
+    }
+}
+
+.fi-footer {
+    @apply mx-auto w-full max-w-5xl lg:px-8;
+
+    > div {
+        @apply flex h-auto min-h-16 items-center justify-center gap-x-4 px-4 py-4 text-sm font-medium leading-6
+        text-gray-950 dark:text-white;
+    }
+}

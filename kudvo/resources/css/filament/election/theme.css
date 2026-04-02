@@ -1,0 +1,158 @@
+@import '../base/theme.css';
+@import '../base/sweetalert2.css';
+
+@config 'tailwind.config.js';
+
+@page {
+    size: 72mm 256mm;
+    margin: 0;
+}
+
+img {
+    @apply print:grayscale;
+}
+
+.fi-simple-header {
+    @apply gap-4;
+}
+
+.fi-vote-picker {
+    .fi-section-header-description {
+        @apply print:hidden;
+    }
+}
+
+.fi-btn {
+    @apply rounded-full px-12;
+}
+
+.fi-header-heading {
+    @apply !text-primary-600 dark:!text-primary-400 print:!text-gray-950;
+}
+
+.fi-body:has(.fi-footer[data-booth-self-logout='false']) {
+    .fi-user-menu {
+        & > .fi-dropdown-panel > .fi-dropdown-list:last-of-type {
+            @apply hidden;
+        }
+    }
+}
+
+.fi-main {
+    & .fi-section {
+        @apply rounded-none md:rounded-xl;
+    }
+
+    @apply px-0 md:px-6 lg:px-8;
+}
+
+.fi-topbar {
+    @apply relative mx-auto w-full lg:px-8;
+
+    nav {
+        @apply h-auto min-h-16 py-4 md:px-4 lg:rounded-b-xl;
+
+        > div {
+            @apply flex;
+        }
+    }
+}
+
+.fi-layout {
+    .fi-user-menu {
+        .fi-avatar {
+            @apply size-10 md:size-16;
+        }
+    }
+
+    .fi-logo {
+        @apply flex h-auto items-center justify-center gap-x-4;
+
+        & img {
+            @apply h-10 w-auto rounded-lg lg:h-16;
+        }
+
+        & div {
+            @apply text-center lg:text-4xl print:text-lg;
+        }
+    }
+}
+
+.fi-simple-layout {
+    .fi-logo {
+        @apply flex h-auto flex-col items-center justify-center gap-4;
+
+        & img {
+            @apply h-20 w-auto rounded-lg md:h-32;
+        }
+
+        & div {
+            @apply lg:text-5xl print:text-2xl;
+        }
+    }
+
+    .fi-simple-main {
+        @apply sm:max-w-full;
+
+        form {
+            @apply mx-auto w-full max-w-screen-sm;
+        }
+    }
+}
+
+.fi-simple-header-heading {
+    @apply lg:text-3xl;
+}
+
+.fi-header {
+    > div:first-child {
+        @apply text-center sm:flex-grow;
+    }
+}
+
+.fi-header-heading,
+.fi-header-subheading {
+    @apply max-w-full;
+}
+
+.fi-footer {
+    @apply mx-auto w-full max-w-5xl lg:px-8;
+
+    > div {
+        @apply flex h-auto min-h-16 items-center justify-center gap-x-4 px-4 py-4 text-sm font-medium leading-6
+        text-gray-950 dark:text-white;
+    }
+}
+
+@media print {
+    .fi-body {
+        .fi-topbar {
+            & > nav {
+                @apply justify-center shadow-none ring-0;
+
+                & > div:not(:first-child) {
+                    @apply hidden;
+                }
+
+                .fi-logo {
+                    & > div {
+                        @apply select-none text-center;
+                    }
+                }
+            }
+        }
+
+        .fi-header-heading {
+            @apply text-lg;
+        }
+
+        .fi-header-subheading,
+        .fi-footer {
+            @apply hidden;
+        }
+
+        .fi-main {
+            @apply h-auto;
+        }
+    }
+}
